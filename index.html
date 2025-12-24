@@ -432,6 +432,8 @@
                 <div class="counter-number" id="counterNumber">0</div>
                 <div class="counter-label">วันที่ผ่านมาด้วยกัน 💝</div>
             </div>
+
+            
         </div>
     </div>
 
@@ -439,7 +441,8 @@
         // --- 1. CONFIGURATION ---
         const CONFIG = {
             passcode: '040147',
-            startDate: '2024-10-09'
+            startDate: '2024-10-09',
+            musicStartTime: 30
         };
 
         // --- 2. CORE LOGIC ---
@@ -481,6 +484,9 @@
             document.getElementById('opener').style.opacity = '0';
             
             const audio = document.getElementById('bgMusic');
+
+            audio.currentTime = CONFIG.musicStartTime;
+
             audio.play().then(() => {
                 document.querySelector('.music-btn').classList.add('playing');
             }).catch(error => {
@@ -686,6 +692,20 @@
 
         document.querySelectorAll('.memory-block').forEach(elm => {
             observer.observe(elm);
+        });
+
+        document.addEventListener('visibilitychange', function() {
+            const audio = document.getElementById('bgMusic');
+            const btn = document.querySelector('.music-btn');
+            
+            if (document.hidden) {
+                // ถ้าพับหน้าจอ หรือสลับแท็บ -> หยุดเพลง
+                audio.pause();
+                btn.innerHTML = '🔇';
+                btn.classList.remove('playing');
+            }
+            // ถ้าอยากให้กลับมาเปิดปุ๊บ เพลงเล่นต่อทันที ให้เอา Comment บรรทัดล่างออก
+            else { audio.play(); btn.innerHTML = '🎵'; btn.classList.add('playing'); }
         });
 
     </script>
